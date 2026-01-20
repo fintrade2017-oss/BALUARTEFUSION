@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baluarte - Portal Oficial</title>
+    <meta name="description" content="Official access point for Baluarte projects: La Jota and Showroom.">
+    
+    <style>
+        /* --- Variables de Diseño --- */
+        :root {
+            --primary-color: #ffffff;
+            --accent-color: #d4af37; /* Dorado */
+            --text-dark: #333333;
+            --text-light: #f0f0f0;
+            --bg-fallback: #1a1a1a;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --transition-speed: 0.3s;
+        }
+
+        /* --- Reset y Estilos Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Fondo con el Logo --- */
+        .background-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: url('LOGO.PNG');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: var(--bg-fallback);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: -1;
+            backdrop-filter: blur(3px);
+        }
+
+        /* --- Selector de Idioma (Nuevo) --- */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .lang-btn.active {
+            background-color: var(--accent-color);
+            color: #000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* --- Contenedor Principal --- */
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        /* --- Tarjetas de Enlace --- */
+        .link-card {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
+            border-left: 5px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .step-number {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 3rem;
+            font-weight: bold;
+            color: rgba(0,0,0,0.05);
+            pointer-events: none;
+        }
+
+        .link-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+
+        .link-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background-color: #222;
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .link-card:hover .cta-button {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        .icon-arrow {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        footer {
+            margin-top: 4rem;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .link-card { padding: 1.5rem; }
+            .lang-switcher { top: 10px; right: 10px; }
+            .lang-btn { padding: 6px 12px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Selector de Idioma -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" id="btn-es" onclick="setLanguage('es')">ES</button>
+        <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+    </div>
+
+    <!-- Capa del Fondo -->
+    <div class="background-wrapper"></div>
+    <div class="overlay"></div>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <header>
+            <h1>Baluarte</h1>
+            <p id="txt-subtitle">Seleccione su destino</p>
+        </header>
+
+        <section class="links-grid">
+            
+            <!-- ENLACE 1 -->
+            <a href="https://baluartelajota.netlify.app/" class="link-card" aria-label="Ir a Baluarte La Jota">
+                <span class="step-number">01</span>
+                <h2>Baluarte La Jota</h2>
+                <p id="txt-desc1">Acceda al contenido principal y proyectos de La Jota.</p>
+                <span class="cta-button" id="txt-btn1">
+                    Visitar Sitio 
+                    <svg class="icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </span>
+            </a>
+
+            <!-- ENLACE 2 -->
+            <a href="https://showroombaluarte.netlify.app/" class="link-card" aria-label="Ir a Showroom Baluarte">
+                <span class="step-number">02</span>
+                <h2>Showroom Baluarte</h2>
+                <p id="txt-desc2">Explore nuestro catálogo virtual y showroom exclusivo.</p>
+                <span class="cta-button" id="txt-btn2">
+                    Ver Showroom 
+                    <svg class="icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </span>
+            </a>
+
+        </section>
+
+        <footer>
+            <p id="txt-footer">&copy; 2023 Proyecto Baluarte. Todos los derechos reservados.</p>
+        </footer>
+    </main>
+
+    <script>
+        // Diccionario de textos
+        const translations = {
+            es: {
+                subtitle: "Seleccione su destino",
+                desc1: "Acceda al contenido principal y proyectos de La Jota.",
+                btn1_text: "Visitar Sitio", // Nota: El SVG del icono se mantiene, solo cambiamos el texto
+                desc2: "Explore nuestro catálogo virtual y showroom exclusivo.",
+                btn2_text: "Ver Showroom",
+                footer: "&copy; 2023 Proyecto Baluarte. Todos los derechos reservados."
+            },
+            en: {
+                subtitle: "Select your destination",
+                desc1: "Access main content and La Jota projects.",
+                btn1_text: "Visit Website",
+                desc2: "Explore our virtual catalog and exclusive showroom.",
+                btn2_text: "View Showroom",
+                footer: "&copy; 2023 Baluarte Project. All rights reserved."
+            }
+        };
+
+        function setLanguage(lang) {
+            // Actualizar textos
+            document.getElementById('txt-subtitle').textContent = translations[lang].subtitle;
+            document.getElementById('txt-desc1').textContent = translations[lang].desc1;
+            document.getElementById('txt-desc2').textContent = translations[lang].desc2;
+            document.getElementById('txt-footer').innerHTML = translations[lang].footer;
+            
+            // Actualizar botones de las tarjetas (preservando el icono SVG)
+            const btn1Content = translations[lang].btn1_text + ' <svg class="icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>';
+            document.getElementById('txt-btn1').innerHTML = btn1Content;
+
+            const btn2Content = translations[lang].btn2_text + ' <svg class="icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>';
+            document.getElementById('txt-btn2').innerHTML = btn2Content;
+
+            // Cambiar estado activo en los botones de idioma
+            document.getElementById('btn-es').className = lang === 'es' ? 'lang-btn active' : 'lang-btn';
+            document.getElementById('btn-en').className = lang === 'en' ? 'lang-btn active' : 'lang-btn';
+        }
+    </script>
+
+</body>
+</html>
